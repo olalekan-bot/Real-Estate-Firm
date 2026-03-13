@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color:  rgb(252, 254, 255);
+  }
+
+  /* Nav style */
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 60px;
+    color: #1a1a45;
+    font-family: sans-serif;  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 100px;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-transform: uppercase;
+    line-height: 0.98;
+  }
+
+  .company-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .highlight {
+    font-weight: lighter;
+  }
+
+  .tagline {
+    letter-spacing: 0.07rem;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .login {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: -11px;  
+    text-transform: capitalize;  
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul {
+    list-style: none;
+  }
+
+  .nav-links li {
+    margin-left: 80px;
+  }
+
+  .nav-links li:first-child {
+    margin-right: 100px;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    font-size: 15px;
+    color: #1a1a45;
+    font-weight: normal;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active-nav {
+    color: #999999;
+  }
+
+  /* Sidebar style */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 250px;
+    background-color: #ddb279;
+    color: white;
+    font-family: sans-serif;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    display: none;
+    z-index: 1000;
+  } 
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    text-transform: capitalize;
+  }
+
+  .sidebar-header a {
+    text-decoration: none;
+    color: #1a1a45;
+  }
+
+  .close-btn {
+    background-color: #fff;
+    color: #8e7d74;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 1.8rem;
+    line-height: 1;
+    /* border-radius: 3px; */
+  }
+
+  .close-btn:hover {
+    background-color: #ddd;
+  }
+
+  .sidebar-nav .nav-item {
+    display: block;
+    padding: 10px 5px;
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 2px solid white;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;    
+  }
+
+  .sidebar-nav .nav-item.active-sidebar,
+  .sidebar-nav .nav-item:hover {
+    color: #1a1a45;
+  }
+
+  
+  /* style the buttons */
+  .filter-box button {
+    border: none;
+    outline: none;
+    padding: 12px 25px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    color: rgb(31, 81, 143);
+    border-bottom: 1px solid rgb(161, 157, 157);
+  }
+
+  .filter-box {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    margin-bottom: 50px;
+    margin-top: 50px;
+  }
+
+  .filter-dropdown {
+    display: none;
+  }
+
+  /* Add a dark background to the active button */
+  button.active {
+    border-bottom: 3px solid #bd9579;
+    transition: 6s slide;    
+  }
+
+  /* Content */
+  .content-items {
+    width: 75%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 40px 0;
+    /* padding: 0 20px; */
+  }
+
+  .content {
+    width: 300px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+  }
+  
+  .content img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    filter: brightness(1);
+    transition: filter 0.3s ease;
+  }
+
+  .content a img:hover {
+    filter: brightness(0.7);
+  }
+
+  .property-info {
+    padding: 25px;
+  }
+
+  .content a {
+    text-decoration: none;   
+  }
+
+  .property-info h3 {
+    font-size: 25px;
+    font-weight: 500;
+    font-family: Arial, sans-serif;
+    margin: 0 0 18px 0;
+  }
+
+  .property-info a h3 {
+    color: #413d3d;
+    transition: 0.5s;
+  }
+
+  .property-info a h3:hover {
+    opacity: 0.5;
+  }
+
+  .property-info p {
+    padding-bottom: 15px;
+    color: #555;
+  }
+
+  .btn-viewing {
+    background-color: #2c3e78;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 10px;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+  }
+
+  .btn-viewing a  {
+    color: white;
+    font-size: 16px;    
+    transition: text-decoration 0.3;
+  }
+
+  .btn-viewing a:hover {
+    text-decoration: underline;
+  }  
+
+  /* Footer */
+  footer {
+    background-color: #ddb279;
+    padding: 20px 150px;
+    color: white;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  footer a {
+    color: white;
+  }
+
+  /* Media Screen */
+  @media (max-width: 600px) {
+    /* html, body {
+      overflow-x: hidden;
+    } */
+
+     nav .hideOnMobile {
+      display: none;
+    }
+
+    .menu-btn {
+      display: block;
+    }
+
+    nav {
+      padding: 25px;
+    }
+
+    .sidebar {
+      width: 100%;
+      /* display: flex; */
+      flex-direction: column;
+    }
+
+    .sidebar-nav .nav-item {
+      width: 250px;
+      margin: 0 20px 15px;      
+    }
+
+    .filter-box {
+      display: none;
+    }
+
+    .filter-dropdown {
+      display: block;
+      padding: 10px;
+      width: 70%;
+      margin-left: 53px;
+      font-size: 16px;
+      border-radius: 0;
+      border: 1px solid grey;
+      font-weight: lighter;
+      margin-bottom: 20px;
+      margin-top: 50px;
+    }
+
+   .content-items {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Footer */
+    footer {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 20px 50px;
+  }
+  
+  footer img {
+    width: 35px;
+    margin-bottom: 10px;
+  }
+
+  footer p {
+    text-align: center;
+  }
+  }
+</style>
+<body>
+  <!-- Nav bar -->
+  <nav>
+    <div class="logo">
+      <!-- <span>Faber</span> & <span>Co</span> <br> Real Estate -->
+      <div class="company-name">Faber <span class="highlight">&amp;</span>  Co</div>
+      <div class="tagline">Real Estate</div>
+    </div>
+    <div class="menu-btn" onclick="showSidebar()">
+      <img src="Images/menu.png">
+    </div>  
+    <ul class="nav-links hideOnMobile">
+      <li><a href="#">
+        <div class="login">
+          <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+            Log in
+          </span>
+        </div>
+      </a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="agent.html">Agents</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="property.html" class="active-nav">Book Online</a></li>
+    </ul>
+  
+    <!-- Sidebar (Mobile view)-->
+    <div id="mySidebar" class="sidebar">
+    <div class="sidebar-header">
+      <ul>
+        <li><a href="#">
+          <div class="login">
+            <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+              Log in
+            </span>
+          </div>
+        </a></li>
+      </ul>
+      <button onclick="hideSidebar()" class="close-btn">
+        &times;
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="agent.html" class="nav-item" >Agents</a></li>
+      <li><a href="index.html#contact" class="nav-item">Contact</a></li>
+      <li><a href="property.html" class="nav-item active-sidebar">Book Online</a></li>     
+    </ul>
+  </nav>
+  
+  <!-- Filter Box (visible on desktop) -->
+  <div class="filter-container">
+    <div class="filter-box">
+      <button data-filter="all" class="btn active">All Services</button>
+      <button data-filter="category1" class="btn">SALES</button>
+      <button data-filter="category2" class="btn">RENTALS</button>
+    </div>
+
+    <!-- Dropdown Menu (visible on mobile)-->
+    <select class="filter-dropdown">
+      <option value="all">All Services</option>
+      <option value="category1">SALES</option>
+      <option value="category2">RENTALS</option>
+    </select>
+   </div>
+  
+  
+    <!-- Property to be filtered -->
+    <div class="content-items">
+      <div class="category1">
+        <div class="content">        
+          <a href="01-property.html">
+            <img src="Images/property1.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="01-property.html">
+            <h3>Down Avenue</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$500,000</p>
+            <button class="btn-viewing"><a href="01-property.html">
+              Arrange a viewing
+            </a></button>     
+          </div>          
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="02-property.html">
+            <img src="Images/property2.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="02-property.html">
+              <h3>Chatsworth Drive</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$500,000</p>
+            <button class="btn-viewing"><a href="02-property.html">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+
+      <div class="category1">
+        <div class="content">
+          <a href="03-property.html">
+            <img src="Images/property3.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="03-property.html">
+            <h3>Randall Close</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$790,000</p>
+            <button class="btn-viewing"><a href="03-property.html">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="04-property.html">
+            <img src="Images/property4.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="04-property.html">
+            <h3>Queens Way</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$450,000</p>
+            <button class="btn-viewing"><a href="04-property.html">
+              Arrange a viewing
+            </a></button> 
+          </div>               
+        </div>
+      </div>
+
+      <div class="category1">
+        <div class="content">
+          <a href="05-property.html">
+            <img src="Images/property5.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="05-property.html">
+            <h3>Tyne Road</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$450,000</p>
+            <button class="btn-viewing"><a href="05-property.html">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="06-property.html">
+            <img src="Images/property6.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="06-property.html">
+            <h3>Altone Lane</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$790,000</p>
+            <button class="btn-viewing"><a href="06-property.html">
+              Arrange a viewing
+            </a></button>   
+          </div>             
+        </div>
+      </div>
+
+      <div class="category1">
+        <div class="content">
+          <a href="#">
+            <img src="Images/property5.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+            <h3>Tyne Road</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$450,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="#">
+            <img src="Images/property6.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+            <h3>Altone Lane</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$790,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button>   
+          </div>             
+        </div>
+      </div>
+
+      <div class="category1">
+        <div class="content">        
+          <a href="#">
+            <img src="Images/property1.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+            <h3>Down Avenue</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$500,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button>     
+          </div>          
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="#">
+            <img src="Images/property3.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+            <h3>Randall Close</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$790,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+
+      <div class="category1">
+        <div class="content">
+          <a href="#">
+            <img src="Images/property4.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+            <h3>Queens Way</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$450,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button> 
+          </div>               
+        </div>
+      </div>
+
+      <div class="category2">
+        <div class="content">
+          <a href="#">
+            <img src="Images/property2.jpg" alt="" style="width: 100%;">
+          </a>
+          <div class="property-info">
+            <a href="#">
+              <h3>Chatsworth Drive</h3>
+            </a>        
+            <p>1hr</p>
+            <p>$500,000</p>
+            <button class="btn-viewing"><a href="#">
+              Arrange a viewing
+            </a></button>
+          </div>                
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p>
+        © 2035 by Faber & Co Real Estate. Powered and secured 
+        by <span><a href="#">Wix</a></span>
+      </p>
+    </div>
+    <div class="social-media">
+      <img src="Images/e0678ef25486466ba65ef6ad47b559e1.png" alt="">
+      <img src="Images/c4392d634a0148fda8b7b2b0ad98293b.png" alt="">
+      <img src="Images/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png" alt="">
+    </div>
+  </footer>
+
+  <script>
+    function showSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='flex'
+    }
+    function hideSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='none'
+    }
+
+    function closeNav() {
+      document.getElementById("mySidebar").style.display = "none";
+    }
+
+    // Function to handle the filtering logic
+    function filterItems (filterValue) {
+      const items = document.querySelectorAll('.content-items > div');
+
+      items.forEach(item => {
+        if (filterValue === 'all' || item.classList.contains(filterValue)) {
+          item.style.display = 'block'; // Show item
+        } else {
+          item.style.display = 'none' // Hide item
+        }
+      });
+    }
+
+    // Event listener for the filter buttons (desktop)
+    document.querySelector('.filter-box').addEventListener('click', function (event) {
+      if (event.target.tagName === 'BUTTON') {
+        const filterValue = event.target.getAttribute('data-filter');
+        filterItems(filterValue);
+      }
+    });
+
+    // Event listener for the dropdown menu (mobile)
+    document.querySelector('.filter-dropdown').addEventListener('change', function (event) {
+      const filterValue = event.target.value;
+      filterItems(filterValue);
+    });
+
+    // add active class to the current control button (highlight it)
+    const buttons = document.querySelectorAll('.btn');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', function () {
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        this.classList.add('active');        
+      });
+    });
+    
+
+
+
+
+  </script>
+</body>
+</html>

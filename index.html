@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Company</title>
+  <link rel="stylesheet" href="Styles/style.css">  
+</head>
+<body>
+  <!-- Nav bar -->
+  <nav>
+    <div class="logo">
+      <!-- <span>Faber</span> & <span>Co</span> <br> Real Estate -->
+      <div class="company-name">Faber <span class="highlight">&amp;</span>  Co</div>
+      <div class="tagline">Real Estate</div>
+    </div>
+    <div class="menu-btn" onclick="showSidebar()">
+      <img src="Images/menu.png">
+    </div>  
+    <ul class="nav-links hideOnMobile">
+      <li><a href="#">
+        <div class="login">
+          <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+            Log in
+          </span>
+        </div>
+      </a></li>
+      <li><a href="index.html" class="active-nav">Home</a></li>
+      <li><a href="agent.html">Agents</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="property.html">Book Online</a></li>
+    </ul>
+  
+    <!-- Sidebar (Mobile view)-->
+    <div id="mySidebar" class="sidebar">
+    <div class="sidebar-header">
+      <ul>
+        <li><a href="#">
+          <div class="login">
+            <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+              Log in
+            </span>
+          </div>
+        </a></li>
+      </ul>
+      <button onclick="hideSidebar()" class="close-btn">
+        &times;
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" class="nav-item active-sidebar">Home</a></li>
+      <li><a href="agent.html" class="nav-item" >Agents</a></li>
+      <li><a href="#contact" onclick="closeNav()" class="nav-item">Contact</a></li>
+      <li><a href="property.html" class="nav-item">Book Online</a></li>     
+    </ul>
+  </nav>
+
+  <!-- Slidershow container -->
+  <section class="slideshow-container">    
+    <!-- Full-width images with number and caption text -->
+    <div class="mySlides fade">
+      <img src="Images/84770f_eec1917a982c4ef9b8d7bbf83190111c~mv2.png" 
+      style="width: 100%;">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="Images/84770f_b243d52fd3a74e869ed65de985a0d275~mv2.png" 
+      style="width: 100%;">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="Images/84770f_e979003896a44dab8a99435565b3e9f0~mv2.png" 
+      style="width: 100%;">
+    </div> 
+
+    <div class="contact-info">
+      <!-- <span class="material-icons-outlined">
+        phone
+      </span> -->
+      <p>Call us! 123-456-7890</p>
+    </div>   
+    
+    <div class="text">
+      <h4>
+        STUNNING 6 BED HOUSE IN THE HEART OF THE CITY
+      </h4>
+      <p>
+        I'm a paragraph. Click here to add your own text and edit me. It’s easy. Just click “Edit Text” or double click me to add your own content and make changes to the font.
+      </p>
+      <div class="line"></div>
+      <div class="amount">
+        <p>$2,000,000</p>
+      </div>
+
+      <a href="property.html">
+        <button>
+          All Sales
+        </button>
+      </a>
+      
+    </div>
+  </section>
+
+  <!-- Latest properties for sale container -->
+  <section class="sale-container">
+    <div class="title">
+      <h3>Latest properties for sale</h3>
+    </div>
+    <div class="sale-description">
+      <div class="property">
+        <a href="property.html">
+          <img src="Images/f61af8_74653f054a584cb8ba3c53685c0d86a3.png" alt="">
+        </a>        
+        <h5>
+          Down Avenue
+        </h5>
+        <p class="price">
+          $500,000
+        </p>
+        <p class="room">
+          4 Bedrooms
+        </p>
+        <p class="description">
+          I'm a paragraph. Click here to add your own text 
+          and edit me. It’s easy. Just click “Edit Text” or 
+          double click me to add your own content and make 
+          changes to the font. I’m a great place for you to 
+          tell a story and let your users know a little more 
+          about you.
+        </p>
+
+        <a href="property.html">
+          <button>
+            Read More
+          </button>
+        </a>      
+      </div>
+
+      <div class="property">
+        <a href="property.html">
+          <img src="Images/f61af8_a1d54dc5177f4908a730cc1b5ead408f.png" alt="">
+        </a>        
+        <h5>
+         Queens Way
+        </h5>
+        <p class="price">
+          $450,000
+        </p>
+        <p class="room">
+          3 Bedrooms
+        </p>
+        <p class="description">
+          I'm a paragraph. Click here to add your own text 
+          and edit me. It’s easy. Just click “Edit Text” or 
+          double click me to add your own content and make 
+          changes to the font. I’m a great place for you to 
+          tell a story and let your users know a little more 
+          about you.
+        </p>
+
+        <a href="property.html">
+          <button>
+            Read More
+          </button>
+        </a>      
+      </div>
+
+      <div class="property">
+        <a href="property.html">
+          <img src="Images/f61af8_e130fc3e48434847a39c919ef71527b9.png" alt="">
+        </a>        
+        <h5>
+          Randall Close
+        </h5>
+        <p class="price">
+          $790,000
+        </p>
+        <p class="room">
+          6 Bedrooms
+        </p>
+        <p class="description">
+          I'm a paragraph. Click here to add your own text 
+          and edit me. It’s easy. Just click “Edit Text” or 
+          double click me to add your own content and make 
+          changes to the font. I’m a great place for you to 
+          tell a story and let your users know a little more 
+          about you.
+        </p>
+
+        <a href="property.html">
+          <button>
+            Read More
+          </button>
+        </a>      
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Rental Properties container -->
+  <section class="rental-container">
+    <div class="title">
+      <h3>Latest Rental properties</h3>
+    </div>
+    <div class="rental-description">
+      <div class="property">
+        <div>
+          <a href="property.html">
+            <img src="Images/f61af8_9efd52f661ab4e1682eb43a77f2125bf.png" class="position">
+          </a>  
+        </div>
+        <div class="description">
+          <h5>
+            Randall Close
+          </h5>
+          <p class="room">
+            4 Bedrooms
+          </p>
+          <p>
+            I'm a paragraph. Click here to add your own text 
+            and edit me. It’s easy. Just click “Edit Text” or 
+            double click me to add your own content and make 
+            changes to the font. I’m a great place for you to 
+            tell a story and let your users know a little more 
+            about you.
+          </p>
+          <p class="price">
+           <b>$500/per week</b> 
+          </p>            
+        </div>         
+      </div>
+
+      <div class="second-property">
+        <div class="description">
+          <h5>
+            Kings Close
+          </h5>
+          <p class="room">
+            3 Bedrooms
+          </p>
+          <p>
+            I'm a paragraph. Click here to add your own text 
+            and edit me. It’s easy. Just click “Edit Text” or 
+            double click me to add your own content and make 
+            changes to the font. I’m a great place for you to 
+            tell a story and let your users know a little more 
+            about you.
+          </p>
+          <p class="price">
+            <b>$450/per week</b>            
+          </p>   
+        </div>
+        <div class="second-position">
+          <a href="property.html">
+            <img src="Images/f61af8_6eec4eef48154d4f843cc41d2ccda277.png" style="margin-left: 100px;">
+          </a>
+        </div>        
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Relators container -->
+  <section class="relators-container">
+    <div class="title">
+      <h3>Relators you can trust</h3>
+    </div>
+    <div class="relators-box">
+      <div class="relators">
+        <img src="Images/reg-img.png" style="margin-left: 100px;" alt="">
+        <h5>
+          Free registration <br> no hidden fees
+        </h5>
+        <p>
+          I'm a paragraph. Click here to add your own text 
+          and edit me. Let your users get to know you.
+        </p>
+      </div>
+      <div class="relators">
+        <img src="Images/stack-img.png" style="margin-top: 20px; margin-bottom: 13px; width: 80px; margin-left: 100px;" alt="">
+        <h5>
+          Property appraisal <br>free of charge
+        </h5>
+        <p>
+          I'm a paragraph. Click here to add your own text 
+          and edit me. Let your users get to know you.
+        </p>
+      </div>
+      <div class="relators">
+        <img src="Images/map-img.png" style="margin-top: 20px; margin-left: 100px;" alt="">
+        <h5>
+          Large Coverage <br>offices in 4 Locations
+        </h5>
+        <p>
+          I'm a paragraph. Click here to add your own text 
+          and edit me. Let your users get to know you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fixed-bg">
+    <div class="title" style="color: white;">
+      <h3> what our clients think</h3>
+    </div>
+    <div class="relators-box">
+      <div class="relators">
+        <img src="Images/quote-left-solid-full.svg" alt="">
+        <p style="width: 250px;">
+          "I'm a testimonial. <br> Click to edit me and add text 
+          that says something nice about you and your 
+          services"
+        </p>
+        <h4>- Tina & James Heart</h5>
+      </div>
+      <div class="relators">
+        <img src="Images/quote-left-solid-full.svg"  alt="">
+        <p style="width: 250px;">
+          "I'm a testimonial. <br> Click to edit me and add text 
+          that says something nice about you and your 
+          services"
+        </p>
+        <h4>- Mary van den Reich</h4>
+      </div>
+      <div class="relators">
+        <img src="Images/quote-left-solid-full.svg" alt="">
+        <p style="width: 250px;">
+          "I'm a testimonial. <br>Click to edit me and add text 
+          that says something nice about you and your 
+          services"
+        </p>
+        <h4>- Paul & Susan Taylor</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact container -->
+  <section id="contact" class="contact-container">
+    <div class="title">
+      <h3> Contact us</h3>
+    </div>
+    <div class="contact-address">      
+      <div class="address">
+        <h5>address</h5>
+        <ul>
+          <li>500 Terry Francine street</li>
+          <li>San Franciso, CA 94158</li>
+        </ul>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.1378963806615!2d-122.5442604250887!3d37.90383940471654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085919de6365d75%3A0x968da5b3f83b049!2sFaber%20Real%20Estate%20Team%2C%20Compass!5e0!3m2!1sen!2sng!4v1769382683810!5m2!1sen!2sng" width="450" height="220" style="border:0; margin-bottom: 80px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="agent-info">
+          <h5>
+            To speak with an agent,<br>
+            please call or email us:
+          </h5>
+          <ul>
+            <li><a href="#">Email:info@mysite.com</a></li>
+            <li>Tel: 123-456-7890</li>
+            <li>Fax: 123-456-7890</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-form">
+      <h5>
+        Alternatively you can fill <br>
+        in the following contact <br>
+        form:
+      </h5>
+
+      <form>
+        <div class="form-flex">
+          <div>
+            <label for="fname">First name*</label> 
+            <input type="text" name="" required="">
+          </div>
+          <div>
+            <label for="lname">Last name*</label>
+            <input type="text" name="" required="">
+          </div>
+        </div>
+        <label for="email">Email*</label>
+        <input type="text" name="" required="">
+
+        <label for="subject">Subject</label>
+        <input type="text" name="" required="">
+
+        <label for="message">Message</label>
+        <textarea name="message" id="message" style="height: 120px;"></textarea>       
+        <input type="submit" value="Submit">
+      </form>            
+    </div>   
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p>
+        © 2035 by Faber & Co Real Estate. Powered and secured 
+        by <span><a href="#">Wix</a></span>
+      </p>
+    </div>
+    <div class="social-media">
+      <img src="Images/e0678ef25486466ba65ef6ad47b559e1.png" alt="">
+      <img src="Images/c4392d634a0148fda8b7b2b0ad98293b.png" alt="">
+      <img src="Images/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png" alt="">
+    </div>
+  </footer>
+  
+  <script>
+    function showSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='flex'
+    }
+    function hideSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='none'
+    }
+
+    function closeNav() {
+      document.getElementById("mySidebar").style.display = "none";
+    }
+
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("mySlides")
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {
+        slideIndex = 1
+      }
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlides, 4000)
+    }
+
+  </script>
+</body>
+</html>

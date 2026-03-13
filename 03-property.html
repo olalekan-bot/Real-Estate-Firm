@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      /* margin: 20px; */
+      background-color: #fafafa;
+      color: #2e3c4e;
+    }
+
+    /* Nav style */
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 60px;
+      color: #1a1a45;
+      font-family: sans-serif;  
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 100px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-transform: uppercase;
+      line-height: 0.98;
+    }
+
+    .company-name {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .highlight {
+      font-weight: lighter;
+    }
+
+    .tagline {
+      letter-spacing: 0.07rem;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .login {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: -11px;  
+      text-transform: capitalize;  
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-self: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul {
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-left: 80px;
+    }
+
+    .nav-links li:first-child {
+      margin-right: 100px;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      font-size: 15px;
+      color: #1a1a45;
+      font-weight: normal;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active-nav {
+      color: #999999;
+    }
+
+    /* Sidebar style */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 250px;
+      background-color: #ddb279;
+      color: white;
+      font-family: sans-serif;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      display: none;
+      z-index: 1000;
+    } 
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.1em;
+      margin-bottom: 30px;
+      text-transform: capitalize;
+    }
+
+    .sidebar-header a {
+      text-decoration: none;
+      color: #1a1a45;
+    }
+
+    .close-btn {
+      background-color: #fff;
+      color: #8e7d74;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 1.8rem;
+      line-height: 1;
+      /* border-radius: 3px; */
+    }
+
+    .close-btn:hover {
+      background-color: #ddd;
+    }
+
+    .sidebar-nav .nav-item {
+      display: block;
+      padding: 10px 5px;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 2px solid white;
+      margin-bottom: 12px;
+      transition: color 0.3s ease;    
+    }
+
+    .sidebar-nav .nav-item.active-sidebar,
+    .sidebar-nav .nav-item:hover {
+      color: #1a1a45;
+    }
+
+    .box-container {
+      max-width: 80%;
+      margin: auto;
+      padding: 25px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: rgb(41, 41, 41);
+      cursor: pointer;
+      user-select: none;
+      padding: 0 8px;
+      margin: 30px 0;  
+      display: flex;
+      align-items: center; 
+      gap: 8px;   
+    }
+
+    h1 {
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 1.5rem;
+    }
+
+    p.subtitle {
+      margin-top: 0;
+      color: #3d5c5c;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #aaa;
+      padding-bottom: 10px;      
+    }
+
+    .filter {
+      margin-bottom: 55px;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .filter label {
+      /* font-weight: 600; */
+      font-size: 16px;
+      margin-right: 8px;
+    }
+
+    .filter select {
+      font-size: 1rem;
+      /* padding: 5px; */
+      border: none;
+      background: none;      
+      cursor: pointer;
+    }
+
+    /* Main container with three columns */
+    .container-header {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+      align-items: center;
+    }   
+    
+    .container-header-flex {
+      display: flex;
+      gap: 110px;
+      border-bottom: 1px solid #aaa;
+      margin-bottom: 10px;
+      padding: 0 0 25px; 
+
+    }
+
+    .container {
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
+      /* align-items: center; */
+      margin-top: 20px;
+    }
+
+    /* Left part - Calendar */
+    .calendar-container {
+      flex: 1;
+      min-width: 280px; 
+    }
+
+    .calendar-header {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+      place-content: center;
+      font-size: 1rem;
+      /* font-weight: 600; */
+      margin-bottom: 10px;
+      user-select: none;
+      margin-top: -5px;
+    }
+
+    .calendar-header button {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #2e3c4e;
+      cursor: pointer;
+      user-select: none;
+      padding: 0 8px;
+      display: flex;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .calendar-weekdays span {
+      /* font-weight: 600; */
+      padding-bottom: 5px;
+      margin: 15px 0;
+      color: #2e3c4e;
+    }
+
+    .calendar-day {
+      padding: 8px;
+      cursor: pointer;
+      user-select: none;
+      /* border-radius: 4px;  */
+      color: #3f5a6f;
+    }
+
+    .calendar-day:hover {
+      color: #ccc;
+      cursor: default;
+    }
+
+    .calendar-day.disabled {
+      color: #ccc;
+      cursor: default;
+    }
+
+    .calendar-day.selected {
+      background-color: #234a8a;
+      color: white;
+      /* font-weight: 700; */
+    }
+
+    .dot {
+      font-size: 0.8rem;
+      color: #306895;
+      display: block;
+      font-weight: 700;
+      /* margin-top: 2px; */
+    }
+
+    /* Middle part - availability */
+    .availability-container {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.9rem;
+      color: #2e3c4e;
+    }
+
+    .availability-header {
+      display: flex;
+      /* gap: 2px; */
+      align-items: center;
+      /* margin-bottom: 10px; */
+      /* font-weight: 600; */
+    }
+
+    .availability-header select {
+      font-size: 0.9rem;
+      /* padding: 4px 8px; */
+      border: none;
+      /* border-radius: 3px; */
+      cursor: pointer;
+      background-color: transparent;
+    }
+
+    .timeslots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-slot {
+      padding: 15px;
+      border: 1px solid #999;
+      /* border-radius: 3px; */
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .time-slot:hover:not(.disabled) {
+      /* background-color: #e1ebf7;
+      color: white; */
+      border-color: rgb(90, 89, 89);
+    }
+
+    .time-slot.selected {
+      background-color: #234a8a;
+      color: white;
+      /* font-weight: 700; */
+      border-color: #234a8a;
+      cursor: default;
+    }
+
+    .time-slot.disabled {
+      color: #bbb;
+      border-color: #ddd;
+      cursor: default;
+    }
+
+    .show-all {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5577aa;
+      cursor: pointer;
+      text-decoration: underline;
+      user-select: none;
+      margin-top: 5px;
+    }
+
+    /* Right part - preferences */
+    .preferences-container {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.9rem;
+      color: #234a8a;
+      /* border-left: 1px solid #ddd; */
+      padding-left: 20px;
+      margin-top: -58px;
+    }
+
+    .preferences-container h3 {
+      /* font-weight: 600; */
+      font-size: 1.3rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      margin-top: 0;
+      margin-bottom: 30px;
+      color: #1a1a45;
+      font-weight: lighter;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      /* font-weight: 600; */
+      color: #334d67;
+      font-size: 0.95rem;
+    }
+
+    .form-group select, .service-details {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      /* border-radius: 3px; */
+      /* border: 1px solid #999; */
+      cursor: pointer;
+      color: #2e3c4e;
+      background-color: none;
+    }
+
+    .service-details {
+      cursor: pointer;
+      /* text-align: center; */
+      user-select: none;
+    }
+
+    .next-button {
+      margin-top: 15px;
+      background-color: #234a8a;
+      color: white;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.25s;
+    }
+
+    .next-button:hover {
+      background-color: #1e3b6d;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ddb279;
+      padding: 20px 150px;
+      color: white;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 50px;
+      width: 100%;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    /* Responsive style */
+    @media (max-width:600px) {
+      nav .hideOnMobile {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        padding: 25px;
+      }
+
+      .sidebar {
+        width: 100%;
+        /* display: flex; */
+        flex-direction: column;
+      }
+
+      .sidebar-nav .nav-item {
+        width: 250px;
+        margin: 0 20px 15px;      
+      }
+
+      .box-container {
+        max-width: 100%;
+        margin: 0;
+        /* padding: 0 10px; */
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      p.subtitle {
+        border-bottom: none;
+      }
+
+      .container-header-flex {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        padding-bottom: 28px;
+        margin-top: -20px;
+
+      }
+
+      .availability-header select {
+        font-size: 1rem;
+        width: 70%;
+      }
+
+      .calendar-header {
+        gap: 80px;
+      }
+
+      .preferences-container {
+        margin-top: 8px;
+        padding: 0;
+      }
+
+      /* Footer */
+      footer {
+        width: 100%;
+        display: flex;
+        flex-direction: column-reverse;
+        padding: 20px 50px;
+        margin-left: 0;        
+      }
+      
+      footer img {
+        width: 35px;
+        margin-bottom: 10px;
+      }
+
+      footer p {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav bar -->
+  <nav>
+    <div class="logo">
+      <!-- <span>Faber</span> & <span>Co</span> <br> Real Estate -->
+      <div class="company-name">Faber <span class="highlight">&amp;</span>  Co</div>
+      <div class="tagline">Real Estate</div>
+    </div>
+    <div class="menu-btn" onclick="showSidebar()">
+      <img src="Images/menu.png">
+    </div>  
+    <ul class="nav-links hideOnMobile">
+      <li><a href="#">
+        <div class="login">
+          <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+            Log in
+          </span>
+        </div>
+      </a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="agent.html">Agents</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="property.html">Book Online</a></li>
+    </ul>
+  
+    <!-- Sidebar (Mobile view)-->
+    <div id="mySidebar" class="sidebar">
+    <div class="sidebar-header">
+      <ul>
+        <li><a href="#">
+          <div class="login">
+            <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+              Log in
+            </span>
+          </div>
+        </a></li>
+      </ul>
+      <button onclick="hideSidebar()" class="close-btn">
+        &times;
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="agent.html" class="nav-item" >Agents</a></li>
+      <li><a href="index.html#contact" class="nav-item">Contact</a></li>
+      <li><a href="property.html" class="nav-item">Book Online</a></li>     
+    </ul>
+  </nav>
+
+  <div class="box-container">
+    <button type="button" onclick="goBack()" class="back-btn">&lt; <span style="font-size: 1rem;"> Back</span></button>
+    <h1>Schedule your service</h1>
+    <p class="subtitle">
+      Check out our availability and book the date and time
+      that works for you
+    </p>
+    
+
+    <div class="filter">
+      <label for="filter-staff">Filter by:</label>
+      <select id="filter-staff" aria-label="Filter by Staff Member">
+        <option value="all">Staff Member (All)</option>
+        <option value="john">CHRIS UTAN</option>
+        <option value="jane">HAYLEY STONE</option>
+        <option value="sarah">MARC JOHNES</option>
+      </select>
+    </div>
+
+    <div class="container-header">
+      <div class="container-header-flex">
+        <div style="font-size: 1.4rem; margin-bottom: -20px;">
+          <p>Select a Date and Time</p>
+        </div>
+        <div class="availability-header">
+          <div style="margin-bottom: -20px;">Time zone:</div>
+          <select id="timezone-select" aria-label="Select Time Zone" style="margin-bottom: -20px;">
+            <option value="PST" selected>Pacific Standard Time (PST)</option>
+            <option value="MST">Mountain Standard Time (MST)</option>
+            <option value="CST">Central Standard Time (CST)</option>
+            <option value="EST">Eastern Standard Time (EST)</option>
+          </select>
+        </div>
+      </div>
+      <!-- <div class="right-side">
+        <h2>Preferences</h2>
+      </div> -->
+      
+    </div>
+
+    <div class="container">
+      <!-- Calendar Section -->
+      <div class="calendar-container" role="region" aria-label="Select a Date and Time">
+        
+        <div class="calendar-header">
+          <button type="button" id="prev-month" aria-label="Previous Month">&lt;</button>
+          <div id="month-year"></div>
+          <button type="button" id="next-month" aria-label="Next Month">&gt;</button>
+        </div>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tues</span>
+          <span>Wed</span>
+          <span>Thurs</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendar-days" role="list" aria-label="Calendar Dates">
+          <!-- Days get populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Availability Section -->
+      <div class="availability-container" role="region" aria-label="Select time zone and view availability">
+        <!-- <div class="availability-header">
+          <div>Time zone:</div>
+          <select id="timezone-select" aria-label="Select Time Zone">
+            <option value="PST" selected>Pacific Standard Time (PST)</option>
+            <option value="MST">Mountain Standard Time (MST)</option>
+            <option value="CST">Central Standard Time (CST)</option>
+            <option value="EST">Eastern Standard Time (EST)</option>
+          </select>
+        </div> -->
+        <div id="availability-date" style="margin-bottom: 15px; color: #2e3c4e; font-size: 1.1rem;">
+          Availability for <span id="availability-date-text"></span>
+        </div>
+
+        <div class="timeslots" id="timeslots">
+          <!-- Time slots populated dynamically -->
+        </div>
+
+        <div class="show-all" id="show-all-sessions" tabindex="0" role="button" aria-label="Show all sessions">Show all sessions</div>
+      </div>
+
+      <!-- Preferences Section -->
+      <div class="preferences-container" role="region" aria-label="Preferences and Services Details">
+        <h3>Preferences</h3>
+        <div class="form-group">
+          <label for="pref-staff"> Staff Member *</label>
+          <select id="pref-staff" required aria-required="true">
+            <option value="any" selected>Any staff member</option>
+            <option value="john">CHRIS UTAN</option>
+            <option value="jane">HAYLEY STONE</option>
+            <option value="sarah">MARC JOHNES</option>
+          </select>
+        </div>
+        <h3>Service Details</h3>
+        <div class="form-group">
+          <div class="service-details" tabindex="0" aria-expanded="false" aria-controls="service-details-list" id="service-details-btn" role="button">
+            Randall Close
+            <span style="float: right;">&#9660;</span>
+          </div>
+          <div id="service-details-list" style="display: none; margin-top: 8px; color: #234a8a;">
+            <ul style="margin: 10px; padding: 0; font-size: 0.98rem; color: #2e3c4e;">
+              <P>$790,000</P>
+              <P id="month-year"></P>
+              <P>1 hr</P>
+            </ul>
+          </div>
+        </div>
+        <button class="next-button" id="next-button" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p>
+        © 2035 by Faber & Co Real Estate. Powered and secured 
+        by <span><a href="#">Wix</a></span>
+      </p>
+    </div>
+    <div class="social-media">
+      <img src="Images/e0678ef25486466ba65ef6ad47b559e1.png" alt="">
+      <img src="Images/c4392d634a0148fda8b7b2b0ad98293b.png" alt="">
+      <img src="Images/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png" alt="">
+    </div>
+  </footer>
+
+  <script>
+    function showSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='flex'
+    }
+
+    function hideSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='none'
+    }
+
+    function closeNav() {
+      document.getElementById("mySidebar").style.display = "none";
+    }
+
+    // JavaScript function to go back one page in history
+    function goBack() {
+      window.history.back();
+    }
+
+    // JavaScript to control calendar, time selection, and preferences
+
+    const calendarDaysEl = document.getElementById('calendar-days');
+    const monthYearEl = document.getElementById('month-year');
+    const prevMonthBtn = document.getElementById('prev-month');
+    const nextMonthBtn = document.getElementById('next-month');
+    const availabilityDateText = document.getElementById('availability-date-text');
+    const timeslotsEl = document.getElementById('timeslots');
+    const showAllSessionsBtn = document.getElementById('show-all-sessions');
+    const filterStaffSelect = document.getElementById('filter-staff');
+    const prefStaffSelect = document.getElementById('pref-staff');
+    const nextButton = document.getElementById('next-button');
+    const serviceDetailsBtn = document.getElementById('service-details-btn');
+    const serviceDetailsList = document.getElementById('service-details-list');
+    const timezoneSelect = document.getElementById('timezone-select');
+
+    let currentDate = new Date(2026, 1); // February 2026 (month is zero-based)
+    let selectedDate = new Date(2026, 1, 12);
+    let selectedTimeSlot = null;
+    let showAllSessions = false;
+
+    const timeSlotsData = [
+      "10:00 am", "10:30 am",
+      "11:00 am", "11:30 am",
+      "12:00 pm", "12:30 pm",
+      "1:00 pm", "1:30 pm",
+      "2:00 pm", "2:30 pm"
+    ];
+
+    // Simulated availability: disable last timeslot "2:30 pm"
+    const disabledSlots = ["2:30 pm"];
+
+    function daysInMonth(year, month) {
+      return new Date(year, month + 1, 0).getDate();
+    }
+
+    function generateCalendar() {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      monthYearEl.textContent = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1);
+      const startDayOfWeek = firstDay.getDay();
+      const totalDays = daysInMonth(year, month);
+
+      calendarDaysEl.innerHTML = '';
+
+      // Fill in blanks for days before the 1st of month
+      for (let i = 0; i < startDayOfWeek; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'calendar-day disabled';
+        calendarDaysEl.appendChild(emptyCell);
+      }
+
+      // Days of month
+      for (let day = 1; day <= totalDays; day++) {
+        let date = new Date(year, month, day);
+        const dayEl = document.createElement('div');
+        dayEl.textContent = day;
+        dayEl.className = 'calendar-day';
+        dayEl.setAttribute('role', 'listitem');
+        dayEl.setAttribute('tabindex', '0');
+        dayEl.setAttribute('aria-label', date.toDateString());
+
+        // Add small dot for availability on some dates (like in image)
+        if (day === 12 || [19, 23, 24, 25, 26, 27].includes(day)) {
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.textContent = '•';
+          dayEl.appendChild(dot);
+        }
+
+        // Disabled past days (assuming today is Feb 1, 2026 for this demo)
+        if (date < new Date(2026, 1, 1)) {
+          dayEl.classList.add('disabled');
+          dayEl.removeAttribute('tabindex');
+        }
+
+        // Selection highlight
+        if (date.toDateString() === selectedDate.toDateString()) {
+          dayEl.classList.add('selected');
+          dayEl.setAttribute('aria-current', 'date');
+        }
+
+        dayEl.onclick = () => {
+          if (dayEl.classList.contains('disabled')) return;
+          selectedDate = date;
+          selectedTimeSlot = null;
+          renderCalendar();
+          renderAvailability();
+          updateNextButtonState();
+        };
+
+        dayEl.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            dayEl.click();
+          }
+        };
+
+        calendarDaysEl.appendChild(dayEl);
+      }
+    }
+
+    function renderCalendar() {
+      generateCalendar();
+    }
+
+    function renderAvailability() {
+      availabilityDateText.textContent = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+      timeslotsEl.innerHTML = '';
+
+      let slotsToShow = showAllSessions ? timeSlotsData : timeSlotsData.slice(0, 10);
+
+      // Disabled timeslots simulated; in image last slot is disabled
+      slotsToShow.forEach(slot => {
+        const slotEl = document.createElement('div');
+        slotEl.className = 'time-slot';
+        slotEl.textContent = slot;
+
+        if (disabledSlots.includes(slot)) {
+          slotEl.classList.add('disabled');
+        }
+
+        if (slot === selectedTimeSlot) {
+          slotEl.classList.add('selected');
+        }
+
+        if (!slotEl.classList.contains('disabled')) {
+          slotEl.onclick = () => {
+            selectedTimeSlot = slot;
+            renderAvailability();
+            updateNextButtonState();
+          };
+        }
+
+        timeslotsEl.appendChild(slotEl);
+      });
+    }
+
+    prevMonthBtn.onclick = () => {
+      currentDate.setMonth(currentDate.getMonth() - 1);
+      // Keep selected date in view if possible
+      if (selectedDate.getMonth() !== currentDate.getMonth()) {
+        selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+      }
+      renderCalendar();
+      renderAvailability();
+    };
+
+    nextMonthBtn.onclick = () => {
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      if (selectedDate.getMonth() !== currentDate.getMonth()) {
+        selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+      }
+      renderCalendar();
+      renderAvailability();
+    };
+
+    showAllSessionsBtn.onclick = () => {
+      showAllSessions = !showAllSessions;
+      showAllSessionsBtn.textContent = showAllSessions ? 'Show less' : 'Show all sessions';
+      renderAvailability();
+    };
+
+    showAllSessionsBtn.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showAllSessionsBtn.click();
+      }
+    };
+
+    filterStaffSelect.onchange = () => {
+      // Logic for filtering by staff member by changing available dates/times
+      // For demo, no dynamic re-filtering done
+      prefStaffSelect.value = filterStaffSelect.value;
+    };
+
+    prefStaffSelect.onchange = () => {
+      // Could sync filter if needed
+      filterStaffSelect.value = prefStaffSelect.value;
+    };
+
+    serviceDetailsBtn.onclick = () => {
+      const expanded = serviceDetailsBtn.getAttribute('aria-expanded') === 'true';
+      serviceDetailsBtn.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded) {
+        serviceDetailsList.style.display = 'block';
+      } else {
+        serviceDetailsList.style.display = 'none';
+      }
+    };
+
+    serviceDetailsBtn.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        serviceDetailsBtn.click();
+      }
+    };
+
+    function updateNextButtonState() {
+      // Enable next button only if time and staff member selected
+      nextButton.disabled = !(selectedTimeSlot && prefStaffSelect.value !== "");
+    }
+
+    nextButton.onclick = () => {
+      if (nextButton.disabled) return;
+
+      alert(`You selected ${selectedDate.toDateString()} at ${selectedTimeSlot} with staff member: ${prefStaffSelect.options[prefStaffSelect.selectedIndex].text}`);
+    };
+
+    // Initial render
+    renderCalendar();
+    renderAvailability();
+    updateNextButtonState();
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  }
+
+  
+  /* Nav style */
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 60px;
+    color: #1a1a45;
+    font-family: sans-serif;  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 100px;
+    z-index: 1000;
+    overflow: hidden;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-transform: uppercase;
+    line-height: 0.98;
+  }
+
+  .company-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .highlight {
+    font-weight: lighter;
+  }
+
+  .tagline {
+    letter-spacing: 0.07rem;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .login {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: -11px;  
+    text-transform: capitalize;  
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul {
+    list-style: none;
+  }
+
+  .nav-links li {
+    margin-left: 80px;
+  }
+
+  .nav-links li:first-child {
+    margin-right: 100px;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    font-size: 15px;
+    color: #1a1a45;
+    font-weight: normal;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active-nav {
+    color: #999999;
+  }
+
+  /* Sidebar style */
+  .sidebar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #ddb279;;
+    color: white;
+    font-family: sans-serif;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    display: none;
+    z-index: 1;
+  } 
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    text-transform: capitalize;
+  }
+
+  .sidebar-header a {
+    text-decoration: none;
+    color: #1a1a45;
+  }
+
+  .close-btn {
+    background-color: #fff;
+    color: #8e7d74;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 1.8rem;
+    line-height: 1;
+    transition: 0.3s;
+  }
+
+  .close-btn:hover {
+    background-color: #ddd;
+  }
+
+  .sidebar-nav .nav-item {
+    display: block;
+    padding: 10px 5px;
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-bottom: 2px solid white;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;    
+  }
+
+  .sidebar-nav .nav-item.active-sidebar,
+  .sidebar-nav .nav-item:hover {
+    color: #1a1a45;
+  }
+
+  /* Agent container style */
+  .agent-box {
+    width: 90%;
+    margin: 0 auto;
+    padding: 100px 135px;    
+  }
+
+  .title {
+    text-align: center;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    font-family: "Arial Black", Arial, sans-serif;
+    color:  white;
+    font-weight: 900;
+    margin-bottom: 80px;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 50px;
+    padding-bottom: 25px;
+  }
+
+  .container img {
+    /* width: 90%; */
+    height: 35vh;
+    margin-bottom: 20px;
+  }
+
+  .container h3 {
+    color:  rgb(78, 120, 172);
+    text-transform: uppercase;
+    font-weight: bold;
+    /* font-family: Arial, Helvetica, sans-serif; */
+    margin-bottom: 8px;
+  }
+
+  .container p {
+    color: #ddb279;;
+  }
+
+    /* Footer */
+  footer {
+    background-color: #ddb279;;
+    padding: 20px 150px;
+    color: white;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* margin-top: 50px; */
+  }
+
+  footer a {
+    color: white;
+  }
+  /* Media Screen */
+  @media  (max-width:600px) {
+    nav .hideOnMobile {
+      display: none;
+    }
+
+    .menu-btn {
+      display: block;
+    }
+
+    nav {
+      padding: 25px;
+    }
+
+    .sidebar {
+      width: 100%;
+      /* display: flex; */
+      flex-direction: column;
+      /* right: 0; */
+    }
+
+    .sidebar-nav .nav-item {
+      width: 250px;
+      margin: 0 20px 15px; 
+    }
+
+    .agent-box {
+      padding: 10px;
+      /* margin: 0; */
+    }
+
+    .title {
+      margin: 30px 0;
+      font-size: 2rem;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      margin-top: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    footer {
+      display: flex;
+      flex-direction: column-reverse;
+      padding: 20px 50px;
+    }
+    footer img {
+      width: 35px;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      text-align: center;
+    }
+
+  }
+</style>
+<body>
+  <!-- Nav bar -->
+  <nav>
+    <div class="logo">
+      <div class="company-name">Faber <span class="highlight">&amp;</span>  Co</div>
+      <div class="tagline">Real Estate</div>
+    </div>
+    <div class="menu-btn" onclick="showSidebar()">
+      <img src="Images/menu.png">
+    </div>  
+    <ul class="nav-links hideOnMobile">
+      <li><a href="#">
+        <div class="login">
+          <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+            Log in
+          </span>
+        </div>
+      </a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="agent.html" class="active-nav">Agents</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="property.html">Book Online</a></li>
+    </ul>
+  
+    <!-- Sidebar (Mobile view) -->
+    <div id="mySidebar" class="sidebar" hidden>
+    <div class="sidebar-header">
+      <ul>
+        <li><a href="#">
+          <div class="login">
+            <img src="Images/account_circle_24dp_153050.svg" style="width: 40px;" alt=""><span>
+              Log in
+            </span>
+          </div>
+        </a></li>
+      </ul>
+      <button onclick="hideSidebar()" class="close-btn">
+        &times;
+      </button>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" class="nav-item">Home</a></li>
+      <li><a href="agent.html" class="nav-item active-sidebar" >Agents</a></li>
+      <li><a href="index.html#contact" class="nav-item">Contact</a></li>
+      <li><a href="property.html" class="nav-item">Book Online</a></li>     
+    </ul>
+  </nav>
+
+  <!-- Agents container -->
+  <section style="background-color: #153050;">
+    <div class="agent-box">
+      <div class="title">
+      <h5>Our Agents</h5>
+    </div>
+    <div class="container">
+      <div>
+        <img src="Images/profile1.jpg" alt="">
+        <h3>Chris utan</h3>
+        <p>Sales Agent</p>
+      </div>
+
+      <div>
+        <img src="Images/profile2.jpg">
+        <h3>Marcc Jones</h3>
+        <p>Sales Agent</p>
+      </div>
+
+      <div>
+        <img src="Images/profile3.jpg">
+        <h3>Hayley Stone</h3>
+        <p>Sales Agent</p>
+      </div>
+
+       <div>
+        <img src="Images/profile4.jpg" alt="">
+        <h3>Duane Saunders</h3>
+        <p>Sales Agent</p>
+      </div>
+
+       <div>
+        <img src="Images/profile5.jpg">
+        <h3>Alexa Johnson</h3>
+        <p>Sales Agent</p>
+      </div>
+
+       <div>
+        <img src="Images/profile6.jpg" alt="">
+        <h3>Lisa Turner</h3>
+        <p>Sales Agent</p>
+       </div>      
+    </div>
+    </div>    
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <p>
+        © 2035 by Faber & Co Real Estate. Powered and secured 
+        by <span><a href="#">Wix</a></span>
+      </p>
+    </div>
+    <div class="social-media">
+      <img src="Images/e0678ef25486466ba65ef6ad47b559e1.png" alt="">
+      <img src="Images/c4392d634a0148fda8b7b2b0ad98293b.png" alt="">
+      <img src="Images/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png" alt="">
+    </div>
+  </footer>
+  
+
+
+
+  <script>
+    document.getElementById('mySidenav').classList.remove('.sidebar');
+    function showSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='flex'
+    }
+
+    function hideSidebar() {
+      const sidebar = document.querySelector('.sidebar')
+      sidebar.style.display='none'
+    }
+
+    function closeNav() {
+      document.getElementById("mySidebar").style.display = "none";
+    }
+  </script>
+</body>
+</html>
